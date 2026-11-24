@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jaluz Store: жалюзи и дарвазы в Баку</title>
+  <meta name="description" content="Жалюзи для окон и дарвазы для гаража, парковки и дома в Баку. Вызовите мастера: он приедет, снимет размеры и установит.">
+  <meta name="theme-color" content="#0e1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jaluz Store: жалюзи и дарвазы в Баку">
+  <meta property="og:description" content="Жалюзи и дарвазы в Баку. Бесплатный замер, изготовление и установка.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.7-.8-.22-.08-.4-.12-.56.12-.17.25-.64.8-.78.97-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.7 2.6 4.14 3.65 1.54.66 2.14.72 2.9.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.6l8 5.6 8-5.6V7h-.6zM4 17h16V9.4l-8 5.6-8-5.6z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5 3 .75-1.23-4.25-2.52z" fill="currentColor"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17.5 17.5 3l3.5 3.5L6.5 21zm3.2-.1 1.1 1.1 1.4-1.4-1.1-1.1zm3-3 1.1 1.1 1.4-1.4-1.1-1.1zm3-3 1.1 1.1 1.4-1.4-1.1-1.1z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm5 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.7c0-.9.4-1.7 1.8-1.7h1.5V3.2S15.5 3 14.3 3C11.7 3 10 4.6 10 7.4v2.4H7.3V13H10v8z" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.5 3c.3 2.3 1.6 3.7 3.8 3.9v3a7 7 0 0 1-3.8-1.2v6.1a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3z" fill="currentColor"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Jaluz Store">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="6" width="5" height="28" rx="1.5" fill="currentColor" opacity=".45"/>
+          <rect x="11" y="6" width="5" height="28" rx="1.5" fill="currentColor" opacity=".7"/>
+          <path d="M20 6h2l5 3v22l-5 3h-2z" fill="var(--accent)"/>
+          <rect x="30" y="6" width="5" height="28" rx="1.5" fill="currentColor" opacity=".7"/>
+        </svg>
+        <span class="brand-name" data-cfg="brand">Jaluz Store</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" data-i18n-attr="aria-label:nav.label" aria-label="Основное меню">
+        <a href="#products" data-i18n="nav.products">Каталог</a>
+        <a href="#why" data-i18n="nav.why">Как мы работаем</a>
+        <a href="#measure" data-i18n="nav.measure">Вызвать мастера</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык">
+          <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang-btn="az" aria-pressed="false">AZ</button>
+        </div>
+        <a class="btn btn-sm btn-accent header-call" href="#contacts" data-link="phone">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span data-i18n="header.call">Позвонить</span>
+        </a>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" data-i18n-attr="aria-label:menu.open" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Баку · Жалюзи · Дарваза</p>
+        <h1 class="hero-title" data-i18n="hero.title">Жалюзи и дарвазы, точно под ваш проём</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Жалюзи для окон, дарвазы для гаража, парковки и дома. Мастер приедет, бесплатно снимет размеры и установит всё под ключ.</p>
+        <div class="hero-cta">
+          <a class="btn btn-lg btn-accent" href="#measure">
+            <svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg>
+            <span data-i18n="hero.cta.master">Вызвать мастера</span>
+          </a>
+          <a class="btn btn-lg btn-ghost" href="#contacts" data-link="phone">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span data-i18n="hero.cta.call">Позвонить</span>
+          </a>
+          <a class="btn btn-lg btn-ghost" href="#contacts" data-link="whatsapp" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span data-i18n="hero.cta.wa">WhatsApp</span>
+          </a>
+        </div>
+        <ul class="hero-facts">
+          <li data-i18n="hero.fact1">Бесплатный замер</li>
+          <li data-i18n="hero.fact2">Любые размеры</li>
+          <li data-i18n="hero.fact3">Монтаж под ключ</li>
+        </ul>
+      </div>
+      <p class="hero-hint" id="heroHint">
+        <span class="hint-fine" data-i18n="hero.hint.fine">Проведите курсором: жалюзи раздвинутся</span>
+        <span class="hint-touch" data-i18n="hero.hint.touch">Проведите пальцем по экрану</span>
+      </p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section theme-light" id="products">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="products.eyebrow">Каталог</p>
+          <h2 data-i18n="products.title">Что мы делаем</h2>
+          <p class="lead" data-i18n="products.lead">Цены зависят от размера и материала, поэтому мы считаем их после замера. Покупок на сайте нет: выберите нужное и вызовите мастера.</p>
+        </header>
+
+        <h3 class="group-title reveal" data-i18n="group.jaluzi">Жалюзи для окон</h3>
+        <div class="card-grid">
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="30" y="10" width="100" height="100" rx="3"/><rect class="s-rail" x="30" y="10" width="100" height="7" rx="2"/><g class="s-slat"><rect x="34" y="22" width="92" height="6" rx="1.5"/><rect x="34" y="31" width="92" height="6" rx="1.5"/><rect x="34" y="40" width="92" height="6" rx="1.5"/><rect x="34" y="49" width="92" height="6" rx="1.5"/><rect x="34" y="58" width="92" height="6" rx="1.5"/><rect x="34" y="67" width="92" height="6" rx="1.5"/></g><path class="s-acc" d="M80 77v22"/><circle class="s-acc-fill" cx="80" cy="102" r="3"/></svg>
+            </div>
+            <h4 data-i18n="j.horizontal.t">Горизонтальные жалюзи</h4>
+            <p data-i18n="j.horizontal.d">Классика для любого окна.</p>
+            <a class="card-link" href="#measure" data-product="horizontal"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="24" y="10" width="112" height="100" rx="3"/><rect class="s-rail" x="24" y="10" width="112" height="7" rx="2"/><g class="s-slat"><rect x="30" y="20" width="9" height="86" rx="2"/><rect x="42" y="20" width="9" height="86" rx="2"/><rect x="54" y="20" width="9" height="86" rx="2"/><rect x="66" y="20" width="9" height="86" rx="2"/></g><g class="s-slat-edge"><rect x="84" y="20" width="3" height="86" rx="1"/><rect x="92" y="20" width="3" height="86" rx="1"/><rect x="100" y="20" width="3" height="86" rx="1"/><rect x="108" y="20" width="3" height="86" rx="1"/><rect x="116" y="20" width="3" height="86" rx="1"/><rect x="124" y="20" width="3" height="86" rx="1"/></g></svg>
+            </div>
+            <h4 data-i18n="j.vertical.t">Вертикальные жалюзи</h4>
+            <p data-i18n="j.vertical.d">Для больших окон.</p>
+            <a class="card-link" href="#measure" data-product="vertical"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="30" y="10" width="100" height="100" rx="3"/><rect class="s-rail" x="26" y="14" width="108" height="12" rx="6"/><rect class="s-fabric" x="34" y="26" width="92" height="52"/><rect class="s-acc-fill" x="34" y="78" width="92" height="5" rx="2.5"/><path class="s-acc" d="M120 83v14"/><circle class="s-acc-fill" cx="120" cy="99" r="3"/></svg>
+            </div>
+            <h4 data-i18n="j.roller.t">Рулонные шторы</h4>
+            <p data-i18n="j.roller.d">Ровное полотно.</p>
+            <a class="card-link" href="#measure" data-product="roller"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="30" y="10" width="100" height="100" rx="3"/><rect class="s-rail" x="26" y="14" width="108" height="12" rx="6"/><g class="s-fabric"><rect x="34" y="28" width="92" height="9"/><rect x="34" y="46" width="92" height="9"/><rect x="34" y="64" width="92" height="9"/><rect x="34" y="82" width="92" height="9"/></g><g class="s-sheer"><rect x="34" y="37" width="92" height="9"/><rect x="34" y="55" width="92" height="9"/><rect x="34" y="73" width="92" height="9"/><rect x="34" y="91" width="92" height="9"/></g></svg>
+            </div>
+            <h4 data-i18n="j.zebra.t">День-ночь (зебра)</h4>
+            <p data-i18n="j.zebra.d">Полосы плотной и прозрачной ткани.</p>
+            <a class="card-link" href="#measure" data-product="zebra"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="30" y="10" width="100" height="100" rx="3"/><rect class="s-rail" x="30" y="10" width="100" height="7" rx="2"/><g class="s-wood"><rect x="34" y="22" width="92" height="9" rx="2"/><rect x="34" y="34" width="92" height="9" rx="2"/><rect x="34" y="46" width="92" height="9" rx="2"/><rect x="34" y="58" width="92" height="9" rx="2"/><rect x="34" y="70" width="92" height="9" rx="2"/><rect x="34" y="82" width="92" height="9" rx="2"/></g><g class="s-grain"><path d="M42 26.5h30M84 26.5h26M40 38.5h22M74 38.5h40M46 50.5h34M92 50.5h20M40 62.5h38M88 62.5h24M44 74.5h26M82 74.5h34M42 86.5h34M88 86.5h20"/></g></svg>
+            </div>
+            <h4 data-i18n="j.wood.t">Деревянные и алюминиевые</h4>
+            <p data-i18n="j.wood.d">Ламели из дерева или алюминия.</p>
+            <a class="card-link" href="#measure" data-product="wood"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <h3 class="group-title reveal" data-i18n="group.darvaza">Дарвазы и ворота</h3>
+        <div class="card-grid">
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><path class="s-frame" d="M22 108V24l58-14 58 14v84z"/><g class="s-fabric"><rect x="32" y="48" width="96" height="14" rx="1"/><rect x="32" y="64" width="96" height="14" rx="1"/><rect x="32" y="80" width="96" height="14" rx="1"/></g><rect class="s-slat" x="32" y="30" width="96" height="14" rx="1" transform="translate(0 -4)"/><path class="s-acc" d="M80 100V72m-6 6 6-6 6 6" transform="translate(0 -4)"/></svg>
+            </div>
+            <h4 data-i18n="d.garage.t">Секционные гаражные</h4>
+            <p data-i18n="d.garage.d">Панели поднимаются под потолок.</p>
+            <a class="card-link" href="#measure" data-product="garage"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-frame" x="22" y="10" width="116" height="100" rx="3"/><rect class="s-rail" x="22" y="10" width="116" height="16" rx="5"/><circle class="s-acc-fill" cx="36" cy="18" r="3"/><g class="s-slat"><rect x="28" y="30" width="104" height="5" rx="1"/><rect x="28" y="38" width="104" height="5" rx="1"/><rect x="28" y="46" width="104" height="5" rx="1"/><rect x="28" y="54" width="104" height="5" rx="1"/><rect x="28" y="62" width="104" height="5" rx="1"/></g><path class="s-acc" d="M80 100V78m-6 6 6-6 6 6" transform="rotate(180 80 89)"/></svg>
+            </div>
+            <h4 data-i18n="d.rollup.t">Рольставни</h4>
+            <p data-i18n="d.rollup.d">Ворота и защита проёма в рулон.</p>
+            <a class="card-link" href="#measure" data-product="rollup"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-rail" x="10" y="26" width="8" height="82" rx="2"/><rect class="s-rail" x="142" y="26" width="8" height="82" rx="2"/><rect class="s-rail" x="10" y="104" width="140" height="5" rx="2"/><g class="s-fabric"><rect x="34" y="40" width="78" height="62" rx="2"/></g><g class="s-bars"><path d="M44 44v54M58 44v54M72 44v54M86 44v54M100 44v54"/></g><path class="s-acc" d="M40 30h60m-6-6 6 6-6 6"/></svg>
+            </div>
+            <h4 data-i18n="d.sliding.t">Откатные ворота</h4>
+            <p data-i18n="d.sliding.d">Полотно уезжает вдоль забора.</p>
+            <a class="card-link" href="#measure" data-product="sliding"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-rail" x="12" y="22" width="9" height="88" rx="2"/><rect class="s-rail" x="139" y="22" width="9" height="88" rx="2"/><path class="s-fabric" d="M21 30 64 38v62l-43 8z"/><path class="s-fabric" d="M139 30 96 38v62l43 8z"/><g class="s-bars"><path d="M32 34v70M44 36v64M54 37v62M128 34v70M116 36v64M106 37v62"/></g><path class="s-acc" d="M70 105q10-6 20 0"/></svg>
+            </div>
+            <h4 data-i18n="d.swing.t">Распашные ворота</h4>
+            <p data-i18n="d.swing.d">Классические створки для двора и дома.</p>
+            <a class="card-link" href="#measure" data-product="swing"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><rect class="s-rail" x="22" y="48" width="16" height="58" rx="3"/><circle class="s-acc-fill" cx="30" cy="58" r="3"/><rect class="s-frame" x="46" y="56" width="98" height="9" rx="2"/><g class="s-stripe"><path d="M62 56l8 9M82 56l8 9M102 56l8 9M122 56l8 9"/></g><rect class="s-rail" x="18" y="104" width="124" height="4" rx="2"/></svg>
+            </div>
+            <h4 data-i18n="d.barrier.t">Парковочные шлагбаумы</h4>
+            <p data-i18n="d.barrier.d">Автоматические и ручные шлагбаумы.</p>
+            <a class="card-link" href="#measure" data-product="barrier"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 160 120"><path class="s-frame" d="M44 108V44a36 36 0 0 1 72 0v64z"/><path class="s-fabric" d="M52 108V46a28 28 0 0 1 56 0v62z"/><g class="s-bars"><path d="M80 18v90M60 52h40M60 84h40"/></g><rect class="s-acc-fill" x="88" y="66" width="10" height="4" rx="2"/><rect class="s-rail" x="30" y="106" width="100" height="5" rx="2"/></svg>
+            </div>
+            <h4 data-i18n="d.house.t">Входные двери и ворота для дома</h4>
+            <p data-i18n="d.house.d">Входные группы и ворота для частного дома.</p>
+            <a class="card-link" href="#measure" data-product="house"><span data-i18n="card.cta">Заказать замер</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY + PROCESS -->
+    <section class="section theme-dark" id="why">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="why.eyebrow">Почему мы</p>
+          <h2 data-i18n="why.title">Спокойно от замера до установки</h2>
+          <p class="lead" data-i18n="why.lead">Вы звоните один раз. Дальше всё берёт на себя наша команда.</p>
+        </header>
+
+        <div class="benefit-grid">
+          <div class="benefit reveal"><span class="benefit-num" aria-hidden="true">01</span><h3 data-i18n="b1.t">Замер у вас дома</h3><p data-i18n="b1.d"></p></div>
+          <div class="benefit reveal"><span class="benefit-num" aria-hidden="true">02</span><h3 data-i18n="b2.t">Точно под размер</h3><p data-i18n="b2.d"></p></div>
+          <div class="benefit reveal"><span class="benefit-num" aria-hidden="true">03</span><h3 data-i18n="b3.t">Понятный расчёт</h3><p data-i18n="b3.d"></p></div>
+          <div class="benefit reveal"><span class="benefit-num" aria-hidden="true">04</span><h3 data-i18n="b4.t">Установка и порядок</h3><p data-i18n="b4.d"></p></div>
+        </div>
+
+        <h3 class="group-title reveal" data-i18n="steps.title">Как это происходит</h3>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-num" aria-hidden="true">1</span><h4 data-i18n="s1.t">Вы звоните</h4><p data-i18n="s1.d"></p></li>
+          <li class="step reveal"><span class="step-num" aria-hidden="true">2</span><h4 data-i18n="s2.t">Мастер замеряет</h4><p data-i18n="s2.d"></p></li>
+          <li class="step reveal"><span class="step-num" aria-hidden="true">3</span><h4 data-i18n="s3.t">Изготовление</h4><p data-i18n="s3.d"></p></li>
+          <li class="step reveal"><span class="step-num" aria-hidden="true">4</span><h4 data-i18n="s4.t">Установка</h4><p data-i18n="s4.d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MEASURE FORM -->
+    <section class="section theme-dark theme-raised" id="measure">
+      <div class="container measure-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="measure.eyebrow">Вызов мастера</p>
+          <h2 data-i18n="measure.title">Закажите бесплатный замер</h2>
+          <p class="lead" data-i18n="measure.lead"></p>
+          <p class="measure-note" data-i18n="measure.note"></p>
+          <div class="measure-actions">
+            <a class="btn btn-ghost" href="#contacts" data-link="phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-text="phoneDisplay"></span></a>
+            <a class="btn btn-ghost" href="#contacts" data-link="whatsapp" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta.wa">WhatsApp</span></a>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="measureForm" novalidate>
+          <div class="field">
+            <label for="fName" data-i18n="f.name">Ваше имя</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required data-i18n-attr="placeholder:f.name.ph" aria-describedby="eName">
+            <p class="field-error" id="eName" data-error="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fPhone" data-i18n="f.phone">Телефон</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-i18n-attr="placeholder:f.phone.ph" aria-describedby="ePhone">
+            <p class="field-error" id="ePhone" data-error="phone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fAddress" data-i18n="f.address">Адрес или район</label>
+            <input id="fAddress" name="address" type="text" autocomplete="street-address" data-i18n-attr="placeholder:f.address.ph">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fProduct" data-i18n="f.product">Что нужно</label>
+              <select id="fProduct" name="product">
+                <option value="" data-i18n="f.product.any">Пока не знаю, подскажите</option>
+                <optgroup data-i18n-attr="label:group.jaluzi" label="Жалюзи для окон">
+                  <option value="horizontal" data-i18n="j.horizontal.t"></option>
+                  <option value="vertical" data-i18n="j.vertical.t"></option>
+                  <option value="roller" data-i18n="j.roller.t"></option>
+                  <option value="zebra" data-i18n="j.zebra.t"></option>
+                  <option value="wood" data-i18n="j.wood.t"></option>
+                </optgroup>
+                <optgroup data-i18n-attr="label:group.darvaza" label="Дарвазы и ворота">
+                  <option value="garage" data-i18n="d.garage.t"></option>
+                  <option value="rollup" data-i18n="d.rollup.t"></option>
+                  <option value="sliding" data-i18n="d.sliding.t"></option>
+                  <option value="swing" data-i18n="d.swing.t"></option>
+                  <option value="barrier" data-i18n="d.barrier.t"></option>
+                  <option value="house" data-i18n="d.house.t"></option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTime" data-i18n="f.time">Удобное время</label>
+              <select id="fTime" name="time">
+                <option value="any" data-i18n="f.time.any">В любое время</option>
+                <option value="morning" data-i18n="f.time.morning"></option>
+                <option value="day" data-i18n="f.time.day"></option>
+                <option value="evening" data-i18n="f.time.evening"></option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fNote" data-i18n="f.note">Комментарий</label>
+            <textarea id="fNote" name="note" rows="3" data-i18n-attr="placeholder:f.note.ph"></textarea>
+          </div>
+          <button class="btn btn-lg btn-accent btn-block" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span data-i18n="f.submit">Отправить заявку в WhatsApp</span>
+          </button>
+          <p class="form-privacy" data-i18n="f.privacy"></p>
+
+          <div class="form-result" id="formResult" role="status" aria-live="polite" hidden>
+            <h3 data-i18n="ok.title">Заявка готова</h3>
+            <p data-i18n="ok.text"></p>
+            <a class="btn btn-accent" id="resultWa" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="ok.open">Открыть WhatsApp</span></a>
+            <p class="result-fallback"><span data-i18n="ok.fallback"></span>
+              <a id="resultCall" href="#" data-i18n="ok.call">Позвонить</a>
+              <span aria-hidden="true">·</span>
+              <a id="resultMail" href="#" data-i18n="ok.email">Написать на email</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACTS + MAP -->
+    <section class="section theme-light" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <header class="section-head reveal">
+            <p class="eyebrow" data-i18n="contacts.eyebrow">Контакты</p>
+            <h2 data-i18n="contacts.title">Как нас найти</h2>
+            <p class="lead" data-i18n="contacts.lead"></p>
+          </header>
+          <ul class="contact-list">
+            <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><span class="c-label" data-i18n="c.phone">Телефон</span><a class="c-value" href="#contacts" data-link="phone" data-text="phoneDisplay"></a></div></li>
+            <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><div><span class="c-label" data-i18n="c.wa">WhatsApp</span><a class="c-value" href="#contacts" data-link="whatsapp" data-text="whatsappDisplay" target="_blank" rel="noopener"></a></div></li>
+            <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><span class="c-label" data-i18n="c.email">Email</span><a class="c-value" href="#contacts" data-link="email" data-text="email"></a></div></li>
+            <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><span class="c-label" data-i18n="c.address">Адрес</span><span class="c-value" data-text-i18n="address"></span></div></li>
+            <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span class="c-label" data-i18n="c.hours">Часы работы</span><span class="c-value" data-text-i18n="hours"></span></div></li>
+          </ul>
+          <div class="socials" id="socials" hidden>
+            <span class="c-label" data-i18n="c.social">Соцсети</span>
+            <div class="socials-row">
+              <a class="social" data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></a>
+              <a class="social" data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg></a>
+              <a class="social" data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok" hidden><svg class="icon" aria-hidden="true"><use href="#i-tt"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card reveal" id="mapWrap">
+          <iframe id="mapFrame" title="Карта: магазин Jaluz Store, Баку" data-i18n-attr="title:map.title" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="btn btn-accent map-open" id="mapOpen" href="#contacts" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span data-i18n="map.open">Открыть в Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><span data-cfg="brand">Jaluz Store</span></p>
+        <p class="footer-tag" data-i18n="footer.tag">Жалюзи и дарвазы в Баку</p>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> <span data-cfg="brand">Jaluz Store</span>. <span data-i18n="footer.rights">Все права защищены.</span></p>
+    </div>
+  </footer>
+
+  <nav class="action-bar" data-i18n-attr="aria-label:bar.label" aria-label="Быстрые действия">
+    <a href="#contacts" data-link="phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="bar.call">Звонок</span></a>
+    <a href="#contacts" data-link="whatsapp" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="bar.wa">WhatsApp</span></a>
+    <a class="is-primary" href="#measure"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg><span data-i18n="bar.measure">Замер</span></a>
+  </nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
