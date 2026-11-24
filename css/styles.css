@@ -534,6 +534,17 @@ h2 {
 .form-result p { color: #e3ded3; margin-bottom: var(--s2); }
 .form-result .result-fallback { margin: var(--s2) 0 0; font-size: 0.9375rem; }
 .form-result .result-fallback a { color: var(--accent-strong); }
+.form-pending {
+  margin-bottom: var(--s2);
+  padding: var(--s2);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+}
+.form-pending h3 { font-size: 1rem; margin-bottom: 4px; }
+.form-pending p { color: var(--muted); font-size: 0.9375rem; margin: 0; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+a.is-pending, a[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 [hidden] { display: none !important; }
 
 /* Contacts */

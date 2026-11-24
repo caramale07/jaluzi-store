@@ -14,6 +14,9 @@
   function $all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
   function lang() { return I18N ? I18N.getLang() : 'ru'; }
   function t(key) { return I18N ? I18N.t(key) : key; }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
   function digits(s) { return String(s || '').replace(/\D+/g, ''); }
 
   /* ---------- Contact data from CONFIG ---------- */
@@ -21,6 +24,17 @@
   function firstPhone() {
     return (CONFIG.phones && CONFIG.phones[0]) || { display: '', tel: '' };
   }
+
+  // A value is unusable while it still holds the "X" placeholder digits, an
+  // reserved ".example" domain, or too few digits to be a phone number.
+  function isPlaceholder(kind, value) {
+    var v = String(value || '');
+    if (!v || /x/i.test(v)) return true;
+    if (kind === 'email') return /\.example$/i.test(v) || v.indexOf('@') < 1;
+    return digits(v).length < 8;
+  }
+
+  var ready = { phone: false, whatsapp: false, email: false };
 
   function waLink(text) {
     var url = 'https://wa.me/' + digits(CONFIG.whatsapp);
@@ -49,12 +63,37 @@
       if (block) el.textContent = block[lang()] || block.ru || '';
     });
 
+    ready.phone = !isPlaceholder('phone', phone.tel);
+    ready.whatsapp = !isPlaceholder('phone', CONFIG.whatsapp);
+    ready.email = !isPlaceholder('email', CONFIG.email);
+
+    // Links built from placeholder data would send visitors to dead numbers,
+    // so they are disabled (no href) until real values are in js/config.js.
     $all('[data-link]').forEach(function (el) {
       var kind = el.getAttribute('data-link');
-      if (kind === 'phone') el.setAttribute('href', 'tel:' + phone.tel);
-      else if (kind === 'whatsapp') el.setAttribute('href', waLink());
-      else if (kind === 'email') el.setAttribute('href', 'mailto:' + CONFIG.email);
+      var href = null;
+      if (kind === 'phone') href = 'tel:' + phone.tel;
+      else if (kind === 'whatsapp') href = waLink();
+      else if (kind === 'email') href = 'mailto:' + CONFIG.email;
+      if (href == null) return;
+      if (!el.hasAttribute('data-target')) el.setAttribute('data-target', el.getAttribute('target') || '');
+      if (ready[kind]) {
+        el.setAttribute('href', href);
+        if (el.getAttribute('data-target')) el.setAttribute('target', el.getAttribute('data-target'));
+        el.removeAttribute('aria-disabled');
+        el.classList.remove('is-pending');
+      } else {
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.setAttribute('aria-disabled', 'true');
+        el.classList.add('is-pending');
+      }
     });
+
+    var pending = $('#formPending');
+    if (pending) pending.hidden = ready.whatsapp;
+    var submit = form && $('button[type="submit"]', form);
+    if (submit) submit.disabled = !ready.whatsapp;
 
     var mapOpen = $('#mapOpen');
     if (mapOpen && CONFIG.map) mapOpen.setAttribute('href', CONFIG.map.openHref);
@@ -220,6 +259,8 @@
         return;
       }
 
+      if (!ready.whatsapp) return;   // button is disabled; guard against a forced submit
+
       var text = buildMessage(f);
       var wa = waLink(text);
       var mail = 'mailto:' + CONFIG.email +
@@ -227,10 +268,14 @@
         '&body=' + encodeURIComponent(text);
 
       $('#resultWa').setAttribute('href', wa);
-      $('#resultCall').setAttribute('href', 'tel:' + firstPhone().tel);
-      $('#resultMail').setAttribute('href', mail);
+      var resultCall = $('#resultCall');
+      var resultMail = $('#resultMail');
+      resultCall.setAttribute('href', 'tel:' + firstPhone().tel);
+      resultCall.hidden = !ready.phone;
+      resultMail.setAttribute('href', mail);
+      resultMail.hidden = !ready.email;
       result.hidden = false;
-      result.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      result.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
 
       window.open(wa, '_blank', 'noopener');
     });

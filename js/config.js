@@ -32,8 +32,8 @@ window.JALUZI_CONFIG = {
 
   // PLACEHOLDER: working hours.
   hours: {
-    ru: 'Пн-Сб: XX:00 - XX:00',
-    az: 'B.e.-Şən.: XX:00 - XX:00'
+    ru: 'XX:00 - XX:00',
+    az: 'XX:00 - XX:00'
   },
 
   // PLACEHOLDER: social links. Leave an empty string to hide the link.
@@ -60,7 +60,8 @@ window.JALUZI_CONFIG = {
     easeSpeed: 9,           // higher is snappier
     pointerSmoothing: 11,   // higher makes the opening follow the cursor faster
     idleDelayMs: 3200,      // wait before the auto sweep resumes
-    sweepSpeed: 0.5         // radians per second of the idle sweep
+    sweepSpeed: 0.5,        // radians per second of the idle sweep
+    sweepCycles: 2          // full left-right passes before the hero settles (0 disables the sweep)
   }
 };
 
@@ -80,19 +81,19 @@ window.JALUZI_I18N = {
 
     'hero.eyebrow': 'Баку · Жалюзи · Дарваза',
     'hero.title': 'Жалюзи и дарвазы, точно под ваш проём',
-    'hero.lead': 'Жалюзи для окон, дарвазы для гаража, парковки и дома. Мастер приедет, бесплатно снимет размеры и установит всё под ключ.',
+    'hero.lead': 'Жалюзи для окон, дарвазы для гаража, парковки и дома. Мастер приедет, снимет размеры и установит всё под ключ.',
     'hero.cta.master': 'Вызвать мастера',
     'hero.cta.call': 'Позвонить',
     'hero.cta.wa': 'WhatsApp',
-    'hero.fact1': 'Бесплатный замер',
-    'hero.fact2': 'Любые размеры',
+    'hero.fact1': 'Выезд мастера на замер',
+    'hero.fact2': 'Точно под ваш проём',
     'hero.fact3': 'Монтаж под ключ',
     'hero.hint.fine': 'Проведите курсором: жалюзи раздвинутся',
     'hero.hint.touch': 'Проведите пальцем по экрану',
 
     'products.eyebrow': 'Каталог',
     'products.title': 'Что мы делаем',
-    'products.lead': 'Цены зависят от размера и материала, поэтому мы считаем их после замера. Покупок на сайте нет: выберите нужное и вызовите мастера.',
+    'products.lead': 'Стоимость зависит от размера и материала. Покупок на сайте нет: выберите нужное и вызовите мастера.',
     'group.jaluzi': 'Жалюзи для окон',
     'group.darvaza': 'Дарвазы и ворота',
     'card.cta': 'Заказать замер',
@@ -127,21 +128,21 @@ window.JALUZI_I18N = {
     'b2.t': 'Точно под размер',
     'b2.d': 'Каждое изделие делаем по вашему проёму, без подгонки и зазоров.',
     'b3.t': 'Понятный расчёт',
-    'b3.d': 'После замера называем итоговую стоимость. Без скрытых платежей.',
+    'b3.d': 'После замера называем итоговую стоимость.',
     'b4.t': 'Установка и порядок',
     'b4.d': 'Монтируем сами и убираем за собой. Можно сразу проверить, как всё работает.',
     'steps.title': 'Как это происходит',
     's1.t': 'Вы звоните',
     's1.d': 'Позвоните, напишите в WhatsApp или оставьте заявку на сайте.',
     's2.t': 'Мастер замеряет',
-    's2.d': 'Приедет в удобное время, снимет размеры бесплатно и посоветует решение.',
+    's2.d': 'Приедет в удобное время, снимет размеры и посоветует решение.',
     's3.t': 'Изготовление',
     's3.d': 'Согласуем модель, цвет и цену, затем изготавливаем изделие.',
     's4.t': 'Установка',
     's4.d': 'Привозим и устанавливаем. Вы проверяете результат и принимаете работу.',
 
     'measure.eyebrow': 'Вызов мастера',
-    'measure.title': 'Закажите бесплатный замер',
+    'measure.title': 'Вызовите мастера на замер',
     'measure.lead': 'Оставьте контакты, и мы согласуем время визита. Заявка откроется в WhatsApp уже заполненной, вам останется нажать «Отправить».',
     'measure.note': 'Предпочитаете звонок? Мы на связи по телефону.',
     'f.name': 'Ваше имя',
@@ -163,6 +164,9 @@ window.JALUZI_I18N = {
     'f.privacy': 'Данные нигде не сохраняются. Они попадают только в ваше сообщение.',
     'err.name': 'Введите имя',
     'err.phone': 'Введите корректный номер телефона',
+    'pending.title': 'Контакты скоро появятся',
+    'pending.text': 'Телефон и WhatsApp магазина ещё не указаны, поэтому отправка заявки пока недоступна.',
+    'pending.note': 'Контакты уточняются',
     'ok.title': 'Заявка готова',
     'ok.text': 'Мы открыли WhatsApp с готовым сообщением. Нажмите «Отправить», и мы свяжемся с вами.',
     'ok.open': 'Открыть WhatsApp',
@@ -180,7 +184,7 @@ window.JALUZI_I18N = {
 
     'contacts.eyebrow': 'Контакты',
     'contacts.title': 'Как нас найти',
-    'contacts.lead': 'Звоните, пишите или приезжайте в магазин. Мастер выезжает по Баку и пригороду.',
+    'contacts.lead': 'Звоните, пишите или приезжайте в магазин.',
     'c.phone': 'Телефон',
     'c.wa': 'WhatsApp',
     'c.email': 'Email',
@@ -213,19 +217,19 @@ window.JALUZI_I18N = {
 
     'hero.eyebrow': 'Bakı · Jalüz · Darvaza',
     'hero.title': 'Pəncərənizə və girişinizə dəqiq uyğun jalüz və darvazalar',
-    'hero.lead': 'Pəncərələr üçün jalüzlər, qaraj, parkinq və ev üçün darvazalar. Usta gəlib pulsuz ölçü götürür və hər şeyi quraşdırır.',
+    'hero.lead': 'Pəncərələr üçün jalüzlər, qaraj, parkinq və ev üçün darvazalar. Usta gəlib ölçü götürür və hər şeyi quraşdırır.',
     'hero.cta.master': 'Usta çağır',
     'hero.cta.call': 'Zəng et',
     'hero.cta.wa': 'WhatsApp',
-    'hero.fact1': 'Pulsuz ölçü',
-    'hero.fact2': 'İstənilən ölçü',
+    'hero.fact1': 'Ustanın ölçüyə gəlişi',
+    'hero.fact2': 'Sizin ölçüyə uyğun',
     'hero.fact3': 'Quraşdırma daxil',
     'hero.hint.fine': 'Kursoru gəzdirin: jalüzlər aralanacaq',
     'hero.hint.touch': 'Barmağınızı ekranda sürüşdürün',
 
     'products.eyebrow': 'Kataloq',
     'products.title': 'Nə təklif edirik',
-    'products.lead': 'Qiymət ölçüdən və materialdan asılıdır, ona görə ölçüdən sonra hesablayırıq. Saytda satınalma yoxdur: seçin və ustanı çağırın.',
+    'products.lead': 'Qiymət ölçüdən və materialdan asılıdır. Saytda satınalma yoxdur: seçin və ustanı çağırın.',
     'group.jaluzi': 'Pəncərə jalüzləri',
     'group.darvaza': 'Darvaza və qapılar',
     'card.cta': 'Ölçü sifariş et',
@@ -258,23 +262,23 @@ window.JALUZI_I18N = {
     'b1.t': 'Ölçü evinizdə',
     'b1.d': 'Usta ölçü alətləri və nümunələrlə gəlir, materiallar barədə məsləhət verir və variantları göstərir.',
     'b2.t': 'Dəqiq ölçüyə uyğun',
-    'b2.d': 'Hər məhsulu sizin açıqlığınıza görə hazırlayırıq, uyğunlaşdırma və boşluq olmadan.',
+    'b2.d': 'Hər məhsulu sizin pəncərə və ya giriş ölçünüzə görə hazırlayırıq, əlavə uyğunlaşdırma və boşluq olmadan.',
     'b3.t': 'Aydın hesablama',
-    'b3.d': 'Ölçüdən sonra yekun qiyməti deyirik. Gizli ödəniş yoxdur.',
+    'b3.d': 'Ölçüdən sonra yekun qiyməti deyirik.',
     'b4.t': 'Quraşdırma və səliqə',
-    'b4.d': 'Özümüz quraşdırırıq və arxamızca səliqə yaradırıq. Hər şeyin necə işlədiyini dərhal yoxlaya bilərsiniz.',
-    'steps.title': 'Bu necə baş verir',
+    'b4.d': 'Özümüz quraşdırırıq və işdən sonra ətrafı səliqəyə salırıq. Hər şeyin necə işlədiyini dərhal yoxlaya bilərsiniz.',
+    'steps.title': 'Bu necə işləyir',
     's1.t': 'Siz zəng edirsiniz',
     's1.d': 'Zəng edin, WhatsApp-da yazın və ya saytda sorğu buraxın.',
     's2.t': 'Usta ölçü götürür',
-    's2.d': 'Sizə uyğun vaxtda gəlir, pulsuz ölçü götürür və həll təklif edir.',
+    's2.d': 'Sizə uyğun vaxtda gəlir, ölçü götürür və həll təklif edir.',
     's3.t': 'Hazırlanma',
     's3.d': 'Model, rəng və qiyməti razılaşdırırıq, sonra məhsulu hazırlayırıq.',
     's4.t': 'Quraşdırma',
     's4.d': 'Gətirib quraşdırırıq. Nəticəni yoxlayıb işi qəbul edirsiniz.',
 
     'measure.eyebrow': 'Usta çağırışı',
-    'measure.title': 'Pulsuz ölçü sifariş edin',
+    'measure.title': 'Ölçü üçün usta çağırın',
     'measure.lead': 'Əlaqə məlumatlarınızı buraxın, gəliş vaxtını razılaşdıraq. Sorğu WhatsApp-da hazır mətnlə açılacaq, sizə yalnız «Göndər» düyməsini basmaq qalır.',
     'measure.note': 'Zəngi üstün tutursunuz? Telefonla da əlçatanıq.',
     'f.name': 'Adınız',
@@ -285,7 +289,7 @@ window.JALUZI_I18N = {
     'f.address.ph': 'Məsələn, Yasamal, Həsən Əliyev küç.',
     'f.product': 'Nə lazımdır',
     'f.product.any': 'Hələ bilmirəm, məsləhət verin',
-    'f.time': 'Sərfəli vaxt',
+    'f.time': 'Əlverişli vaxt',
     'f.time.any': 'İstənilən vaxt',
     'f.time.morning': 'Səhər (9:00-12:00)',
     'f.time.day': 'Gündüz (12:00-17:00)',
@@ -296,6 +300,9 @@ window.JALUZI_I18N = {
     'f.privacy': 'Məlumatlar heç yerdə saxlanmır. Yalnız sizin mesajınıza düşür.',
     'err.name': 'Adınızı daxil edin',
     'err.phone': 'Düzgün telefon nömrəsi daxil edin',
+    'pending.title': 'Əlaqə məlumatları tezliklə əlavə olunacaq',
+    'pending.text': 'Mağazanın telefon və WhatsApp nömrəsi hələ göstərilməyib, ona görə sorğu göndərmək hələlik mümkün deyil.',
+    'pending.note': 'Əlaqə məlumatları dəqiqləşdirilir',
     'ok.title': 'Sorğu hazırdır',
     'ok.text': 'WhatsApp hazır mesajla açıldı. «Göndər» düyməsini basın, sizinlə əlaqə saxlayacağıq.',
     'ok.open': 'WhatsApp-ı aç',
@@ -307,13 +314,13 @@ window.JALUZI_I18N = {
     'msg.phone': 'Telefon',
     'msg.address': 'Ünvan',
     'msg.product': 'Nə lazımdır',
-    'msg.time': 'Sərfəli vaxt',
+    'msg.time': 'Əlverişli vaxt',
     'msg.note': 'Qeyd',
     'msg.subject': 'Usta çağırışı sorğusu',
 
     'contacts.eyebrow': 'Əlaqə',
     'contacts.title': 'Bizi necə tapmaq olar',
-    'contacts.lead': 'Zəng edin, yazın və ya mağazaya gəlin. Usta Bakı və ətraf ərazilərə çıxır.',
+    'contacts.lead': 'Zəng edin, yazın və ya mağazaya gəlin.',
     'c.phone': 'Telefon',
     'c.wa': 'WhatsApp',
     'c.email': 'Email',

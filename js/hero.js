@@ -5,7 +5,9 @@
  *
  * Performance notes: the scene is rendered once to an offscreen canvas, the
  * loop only runs while the hero is visible, the tab is active and something
- * is still moving, and devicePixelRatio is capped at 2.
+ * is still moving, and devicePixelRatio is capped at 2. The idle sweep plays
+ * a few passes (CONFIG.hero.sweepCycles) and then the loop settles and stops
+ * until the visitor interacts again.
  */
 (function () {
   'use strict';
@@ -26,6 +28,7 @@
   var SMOOTH = cfg.pointerSmoothing || 11;
   var IDLE_DELAY = cfg.idleDelayMs || 3200;
   var SWEEP_SPEED = cfg.sweepSpeed || 0.5;
+  var SWEEP_CYCLES = cfg.sweepCycles != null ? cfg.sweepCycles : 2;
 
   var CURVE = 0.55;                 // slat cross-section curvature in radians
   var MARGIN = 28;                  // scene overscan for the parallax shift
@@ -45,6 +48,8 @@
   var strength = 0;                 // eased overall influence 0..1
   var lastInteraction = -1e9;
   var sweepPhase = 0.9;
+  var sweepTravel = 0;              // radians swept since the last interaction
+  var sweepDone = false;            // sweep finished its passes, stay settled
   var sweeping = false;
   var inView = true;
   var raf = 0;
@@ -323,13 +328,15 @@
     last = now;
     frames++;
 
-    var idle = !pointerActive && (now - lastInteraction) > IDLE_DELAY && (now - startedAt) > 500;
+    var idle = !pointerActive && !sweepDone && (now - lastInteraction) > IDLE_DELAY && (now - startedAt) > 500;
     var desired;
     if (pointerActive) {
       desired = px;
       sweeping = false;
     } else if (idle) {
       sweepPhase += dt * SWEEP_SPEED;
+      sweepTravel += dt * SWEEP_SPEED;
+      if (sweepTravel >= SWEEP_CYCLES * 2 * Math.PI) sweepDone = true;
       desired = W * (0.5 + 0.4 * Math.sin(sweepPhase));
       sweeping = true;
     } else {
@@ -355,6 +362,9 @@
 
     if (pointerActive || sweeping || moving || strength > 0.002) {
       raf = requestAnimationFrame(frame);
+    } else if (sweepDone) {
+      // Sweep finished and slats are closed: stay idle until input arrives.
+      return;
     } else {
       // Settled: stop drawing until the idle sweep is due or input arrives.
       var wait = Math.max(50, IDLE_DELAY - (now - lastInteraction), 500 - (now - startedAt));
@@ -376,6 +386,12 @@
 
   /* ---------- Input ---------- */
 
+  function noteInteraction() {
+    lastInteraction = performance.now();
+    sweepTravel = 0;
+    sweepDone = false;
+  }
+
   function dismissHint() {
     hero.classList.add('hint-done');
   }
@@ -385,29 +401,39 @@
     return clamp(e.clientX - rect.left, 0, W);
   }
 
+  // The fixed header is a sibling above the hero, so listening on the hero
+  // alone would close the slats when the cursor enters the header strip.
+  // Listen on the document and test against the hero's rectangle instead.
+  function overHero(e) {
+    var rect = hero.getBoundingClientRect();
+    return e.clientY >= rect.top && e.clientY <= rect.bottom &&
+      e.clientX >= rect.left && e.clientX <= rect.right;
+  }
+
   function onMove(e) {
     if (reduced) return;
+    if (!overHero(e)) { onRelease(); return; }
     px = localX(e);
     pointerActive = true;
-    lastInteraction = performance.now();
+    noteInteraction();
     dismissHint();
     start();
   }
 
-  function onRelease(e) {
+  function onRelease() {
     if (!pointerActive) return;
     pointerActive = false;
-    lastInteraction = performance.now();
+    noteInteraction();
     start();
   }
 
-  hero.addEventListener('pointermove', onMove, { passive: true });
-  hero.addEventListener('pointerdown', onMove, { passive: true });
-  hero.addEventListener('pointerleave', onRelease, { passive: true });
-  hero.addEventListener('pointercancel', onRelease, { passive: true });
-  hero.addEventListener('pointerup', function (e) {
-    if (e.pointerType === 'mouse') return;   // a mouse stays over the hero
-    onRelease(e);
+  document.addEventListener('pointermove', onMove, { passive: true });
+  document.addEventListener('pointerdown', onMove, { passive: true });
+  document.documentElement.addEventListener('pointerleave', onRelease, { passive: true });
+  document.addEventListener('pointercancel', onRelease, { passive: true });
+  document.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse') return;   // a mouse stays where it is
+    onRelease();
   }, { passive: true });
 
   /* ---------- Lifecycle ---------- */
@@ -422,6 +448,8 @@
     } else {
       startedAt = performance.now();
       lastInteraction = -1e9;
+      sweepTravel = 0;
+      sweepDone = false;
       start();
     }
   }
@@ -452,7 +480,7 @@
   resize();
   if (reduced) { setStaticState(); draw(); } else { start(); }
 
-  // Read-only hooks used by automated checks.
+  // Read-only hooks for automated checks (used by tests/smoke.mjs).
   window.JaluziHero = {
     openness: function () { return open.slice(); },
     frames: function () { return frames; },
