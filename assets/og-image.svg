@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="0.6" stop-color="#2b2a52"/>
+      <stop offset="1" stop-color="#e08a3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g fill="#3a3c44">
+    <rect x="0" y="0" width="64" height="630"/><rect x="66" y="0" width="64" height="630"/>
+    <rect x="132" y="0" width="64" height="630"/><rect x="198" y="0" width="64" height="630"/>
+    <rect x="264" y="0" width="64" height="630"/><rect x="330" y="0" width="64" height="630"/>
+    <rect x="396" y="0" width="28" height="630"/><rect x="800" y="0" width="28" height="630"/>
+    <rect x="830" y="0" width="64" height="630"/><rect x="896" y="0" width="64" height="630"/>
+    <rect x="962" y="0" width="64" height="630"/><rect x="1028" y="0" width="64" height="630"/>
+    <rect x="1094" y="0" width="64" height="630"/><rect x="1160" y="0" width="40" height="630"/>
+  </g>
+  <text x="90" y="300" fill="#f3efe8" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700">Jaluz Store</text>
+  <text x="92" y="370" fill="#f3efe8" font-family="Arial, Helvetica, sans-serif" font-size="36">Jaluzi · Darvaza · Baku</text>
+</svg>
