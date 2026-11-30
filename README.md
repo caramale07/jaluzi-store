@@ -7,7 +7,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step, no dependencies, no CDN, 
 ## Features
 
 - Interactive hero: a wall of vertical slats on a canvas. Slats rotate open around the pointer and show a dusk scene of Baku behind them. Touch drag works, an idle auto sweep plays a couple of passes when nobody interacts and then the hero settles and stops redrawing, and the loop pauses when the tab is hidden or the hero is off-screen. With `prefers-reduced-motion: reduce` the hero is a static, partly open frame with no animation.
-- Russian (default) and Azerbaijani, with a switcher. The choice is stored in `localStorage` and `?lang=ru` or `?lang=az` overrides it.
+- Azerbaijani (default) and Russian, with a switcher. The choice is stored in `localStorage` and `?lang=ru` or `?lang=az` overrides it.
 - Product overview, how we work, a "call a master" form, contacts and an embedded Google Map.
 - Mobile first, with a bottom action bar (Call, WhatsApp, Measure) on phones.
 
@@ -42,7 +42,7 @@ Open http://localhost:8080/. To check the subpath case, serve the parent folder 
 
 Any other static host (Netlify, Cloudflare Pages, nginx) also works: upload the files as they are.
 
-The `og:image` tag uses a relative path. Social networks usually need an absolute URL and often do not render SVG, so after you know the final domain, replace it with an absolute link to a PNG. `og:title` and `og:description` follow the selected language in the browser, but crawlers do not run JavaScript and read the Russian text in `index.html`.
+The `og:image` tag uses a relative path. Social networks usually need an absolute URL and often do not render SVG, so after you know the final domain, replace it with an absolute link to a PNG. `og:title` and `og:description` follow the selected language in the browser, but crawlers do not run JavaScript and read the Azerbaijani text in `index.html`.
 
 ## Placeholders to replace before launch
 

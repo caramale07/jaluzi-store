@@ -1,5 +1,5 @@
 /*
- * Minimal i18n. Languages: ru (default) and az.
+ * Minimal i18n. Languages: az (default) and ru.
  * Markup hooks:
  *   data-i18n="key"                         sets textContent
  *   data-i18n-attr="attr:key;attr2:key2"    sets attributes
@@ -12,7 +12,7 @@
   var CONFIG = window.JALUZI_CONFIG || {};
   var DICT = window.JALUZI_I18N || {};
   var LANGS = ['ru', 'az'];
-  var DEFAULT = 'ru';
+  var DEFAULT = 'az';
   var STORAGE_KEY = 'jaluzi-lang';
   var current = DEFAULT;
 

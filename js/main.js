@@ -12,7 +12,7 @@
 
   function $(sel, root) { return (root || doc).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
-  function lang() { return I18N ? I18N.getLang() : 'ru'; }
+  function lang() { return I18N ? I18N.getLang() : 'az'; }
   function t(key) { return I18N ? I18N.t(key) : key; }
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -60,7 +60,7 @@
     });
     $all('[data-text-i18n]').forEach(function (el) {
       var block = CONFIG[el.getAttribute('data-text-i18n')];
-      if (block) el.textContent = block[lang()] || block.ru || '';
+      if (block) el.textContent = block[lang()] || block.az || '';
     });
 
     ready.phone = !isPlaceholder('phone', phone.tel);
