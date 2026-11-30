@@ -49,6 +49,13 @@ for (const m of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
 const missing = [...used].filter((k) => !(k in I18N.ru) || !(k in I18N.az));
 check('every data-i18n key used in index.html exists in RU and AZ', missing.length === 0, missing.join(', '));
 
+check('static HTML matches the AZ default (lang, title, description, og:title)',
+  /<html lang="az">/.test(html) &&
+  html.includes('<title>' + I18N.az['meta.title'].replace('{brand}', CONFIG.brand) + '</title>') &&
+  html.includes('content="' + I18N.az['meta.desc'] + '"') &&
+  !/[А-Яа-я]/.test(html),
+  'index.html static text is not Azerbaijani');
+
 const emDash = String.fromCharCode(0x2014);
 const textFiles = ['index.html', 'README.md', 'css/styles.css', 'js/config.js', 'js/i18n.js', 'js/hero.js', 'js/main.js'];
 check('no em dashes in copy, code or docs', textFiles.every((f) => !read(f).includes(emDash)));
@@ -192,12 +199,14 @@ async function browserChecks() {
   // Language
   {
     const { ctx, page } = await open({});
-    await page.click('[data-lang-btn="az"]');
+    const def = await page.evaluate(() => document.documentElement.lang);
+    check('default language is AZ', def === 'az', def);
+    await page.click('[data-lang-btn="ru"]');
     const st = await page.evaluate(() => ({
       lang: document.documentElement.lang,
       og: document.querySelector('meta[property="og:description"]').getAttribute('content')
     }));
-    check('switching to AZ sets lang and og:description', st.lang === 'az' && !/[А-Яа-я]/.test(st.og), JSON.stringify(st));
+    check('switching to RU sets lang and og:description', st.lang === 'ru' && /[А-Яа-я]/.test(st.og), JSON.stringify(st));
     await ctx.close();
   }
 
